@@ -1,38 +1,3 @@
-import logging
-
-logger = logging.getLogger("fl_fill_nodes")
-
-# AI NODES
-from .nodes.ai.FL_Fal_Gemini_ImageEdit import FL_Fal_Gemini_ImageEdit
-from .nodes.ai.FL_Fal_GPTImage2_Edit import FL_Fal_GPTImage2_Edit
-from .nodes.ai.FL_Fal_Kling_AIAvatar import FL_Fal_Kling_AIAvatar
-from .nodes.ai.FL_Fal_Kontext import FL_Fal_Kontext
-from .nodes.ai.FL_Fal_Pixverse import FL_Fal_Pixverse
-from .nodes.ai.FL_Fal_Pixverse_LipSync import FL_Fal_Pixverse_LipSync
-from .nodes.ai.FL_Fal_Pixverse_Transition import FL_Fal_Pixverse_Transition
-from .nodes.ai.FL_Fal_Seedance_i2v import FL_Fal_Seedance_i2v
-from .nodes.ai.FL_Fal_Seedream_Edit import FL_Fal_Seedream_Edit
-from .nodes.ai.FL_Fal_SeedVR_Upscale import FL_Fal_SeedVR_Upscale
-from .nodes.ai.FL_Fal_Sora import FL_Fal_Sora
-from .nodes.ai.FL_GeminiVideoCaptioner import FL_GeminiVideoCaptioner
-from .nodes.ai.FL_Hedra_API import FL_Hedra_API
-from .nodes.ai.FL_PixVerseAPI import FL_PixVerseAPI
-from .nodes.ai.FL_RunwayAct2 import FL_RunwayAct2
-from .nodes.ai.FL_RunwayImageAPI import FL_RunwayImageAPI
-
-# google-genai nodes — wrapped so SDK import errors don't kill the entire pack
-_GENAI_NODES_AVAILABLE = True
-try:
-    from .nodes.ai.FL_GeminiImageEditor import FL_GeminiImageEditor
-    from .nodes.ai.FL_GeminiImageGenADV import FL_GeminiImageGenADV
-    from .nodes.ai.FL_GeminiTextAPI import FL_GeminiTextAPI
-    from .nodes.ai.FL_VertexGemini25FlashImage import FL_VertexGemini25FlashImage
-    from .nodes.ai.FL_VertexVeo3 import FL_Veo3VideoGen
-except Exception as e:
-    _GENAI_NODES_AVAILABLE = False
-    logger.warning("Skipping Google Gemini/Vertex nodes due to SDK/import incompatibility: %s", e)
-    logger.info("Install a compatible google-genai version to enable these nodes.")
-
 # API_TOOLS NODES
 from .nodes.api_tools.FL_API_Base64_ImageLoader import FL_API_Base64_ImageLoader
 from .nodes.api_tools.FL_API_ImageSaver import FL_API_ImageSaver
@@ -90,14 +55,6 @@ from .nodes.games.FL_TetrisGame import FL_TetrisGame
 from .nodes.google_drive.FL_GoogleCloudStorage import FL_GoogleCloudStorage
 from .nodes.google_drive.FL_GoogleDriveDownloader import FL_GoogleDriveDownloader
 from .nodes.google_drive.FL_GoogleDriveImageDownloader import FL_GoogleDriveImageDownloader
-
-# GPT NODES
-from .nodes.gpt.FL_Dalle3 import FL_Dalle3
-from .nodes.gpt.FL_GPT_Image1 import FL_GPT_Image1
-from .nodes.gpt.FL_GPT_Image1_ADV import FL_GPT_Image1_ADV
-from .nodes.gpt.FL_GPT_Text import FL_GPT_Text
-from .nodes.gpt.FL_GPT_Vision import FL_GPT_Vision
-from .nodes.gpt.FL_SimpleGPTVision import FL_SimpleGPTVision
 
 # HUGGING_FACE NODES
 from .nodes.hugging_face.FL_HFDatasetDownloader import FL_HFDatasetDownloader
@@ -241,7 +198,6 @@ from .nodes.video.FL_VideoTrim import FL_VideoTrim
 # WIP NODES
 from .nodes.wip.FL_KsamplerFractals import FL_FractalKSampler
 from .nodes.wip.FL_TimeLine import FL_TimeLine
-from .nodes.wip.FL_WF_Agent import FL_WF_Agent
 from .nodes.wip.FL_WanFirstLastFrameToVideo import FL_WanFirstLastFrameToVideo
 from .nodes.wip.FL_QwenImageEditStrength import FL_QwenImageEditStrength
 from .nodes.wip.FL_WanVaceToVideoMultiRef import FL_WanVaceToVideoMultiRef
@@ -262,8 +218,6 @@ NODE_CLASS_MAPPINGS = {
     "FL_ImageCaptionSaver": FL_ImageCaptionSaver,
     "FL_VideoCaptionSaver": FL_VideoCaptionSaver,
     "FL_ImageDimensionDisplay": FL_ImageDimensionDisplay,
-    "FL_GeminiVideoCaptioner": FL_GeminiVideoCaptioner,
-    "FL_GPT_Image1": FL_GPT_Image1,
     "FL_ImagePixelator": FL_ImagePixelator,
     "FL_ImageAddToBatch": FL_ImageAddToBatch,
     "FL_DirectoryCrawl": FL_DirectoryCrawl,
@@ -307,9 +261,7 @@ NODE_CLASS_MAPPINGS = {
     "FL_HFHubModelUploader": FL_HFHubModelUploader,
     "FL_ZipDirectory": FL_ZipDirectory,
     "FL_ZipSave": FL_ZipSave,
-    "FL_GPT_Vision": FL_GPT_Vision,
     "FL_TimeLine": FL_TimeLine,
-    "FL_SimpleGPTVision": FL_SimpleGPTVision,
     "FL_SendToDiscordWebhook": FL_SendToDiscordWebhook,
     "FL_HF_Character": FL_HF_Character,
     "FL_CaptionToCSV": FL_CaptionToCSV,
@@ -331,7 +283,6 @@ NODE_CLASS_MAPPINGS = {
     "FL_SamplerStrings": FL_SamplerStrings,
     "FL_SchedulerStrings": FL_SchedulerStrings,
     "FL_ImageCaptionLayoutPDF": FL_ImageCaptionLayoutPDF,
-    "FL_Dalle3": FL_Dalle3,
     "FL_SaveImages": FL_SaveImages,
     "FL_LoadImage": FL_LoadImage,
     "FL_PDFLoader": FL_PDFLoader,
@@ -379,25 +330,11 @@ NODE_CLASS_MAPPINGS = {
     "FL_VideoCut": FL_VideoCut,
     "FL_JS": FL_JS,
     "FL_HFDatasetDownloader": FL_HFDatasetDownloader,
-    "FL_WF_Agent": FL_WF_Agent,
     "FL_BlackFrameReject": FL_BlackFrameReject,
-    "FL_PixVerseAPI": FL_PixVerseAPI,
-    "FL_Fal_Pixverse": FL_Fal_Pixverse,
-    "FL_Fal_Kontext": FL_Fal_Kontext,
-    "FL_Fal_GPTImage2_Edit": FL_Fal_GPTImage2_Edit,
-    "FL_Fal_Gemini_ImageEdit": FL_Fal_Gemini_ImageEdit,
-    "FL_Fal_Seedance_i2v": FL_Fal_Seedance_i2v,
-    "FL_Fal_Seedream_Edit": FL_Fal_Seedream_Edit,
-    "FL_Fal_SeedVR_Upscale": FL_Fal_SeedVR_Upscale,
-    "FL_Fal_Pixverse_Transition": FL_Fal_Pixverse_Transition,
-    "FL_Fal_Pixverse_LipSync": FL_Fal_Pixverse_LipSync,
-    "FL_Fal_Kling_AIAvatar": FL_Fal_Kling_AIAvatar,
-    "FL_Fal_Sora": FL_Fal_Sora,
     "FL_PromptBasic": FL_PromptBasic,
     "FL_PromptMulti": FL_PromptMulti,
     "FL_PromptSelectorBasic": FL_PromptSelectorBasic,
     "FL_PaddingRemover": FL_PaddingRemover,
-    "FL_GPT_Text": FL_GPT_Text,
     "FL_GoogleCloudStorage": FL_GoogleCloudStorage,
     "FL_StringToLoraName": FL_StringToLoraName,
     "FL_Switch": FL_Switch,
@@ -415,11 +352,7 @@ NODE_CLASS_MAPPINGS = {
     "FL_WanVaceToVideoMultiRef": FL_WanVaceToVideoMultiRef,
     "FL_RIFE": FL_RIFE,
     "FL_FILM": FL_FILM,
-    "FL_GPT_Image1_ADV": FL_GPT_Image1_ADV,
     "FL_ImageBatch": FL_ImageBatch,
-    "FL_Hedra_API": FL_Hedra_API,
-    "FL_RunwayImageAPI": FL_RunwayImageAPI,
-    "FL_RunwayAct2": FL_RunwayAct2,
     "FL_ImageCrop": FL_ImageCrop,
     "FL_ImageToMask": FL_ImageToMask,
     "FL_WanFirstLastFrameToVideo": FL_WanFirstLastFrameToVideo,
@@ -463,8 +396,6 @@ NODE_DISPLAY_NAME_MAPPINGS = {
     "FL_ImageCaptionSaver": "FL Image Caption Saver",
     "FL_VideoCaptionSaver": "FL Video Caption Saver",
     "FL_ImageDimensionDisplay": "FL Image Size",
-    "FL_GeminiVideoCaptioner": "FL Gemini Video Captioner",
-    "FL_GPT_Image1": "FL GPT Image-1",
     "FL_ImagePixelator": "FL Image Pixelator",
     "FL_ImageAddToBatch": "FL Image Add To Batch",
     "FL_DirectoryCrawl": "FL Directory Crawl",
@@ -509,9 +440,7 @@ NODE_DISPLAY_NAME_MAPPINGS = {
     "FL_HFHubModelUploader": "FL HFHub Model Uploader",
     "FL_ZipDirectory": "FL Zip Directory",
     "FL_ZipSave": "FL_ZipSave",
-    "FL_GPT_Vision": "FL GPT Captions",
     "FL_TimeLine": "FL Time Line",
-    "FL_SimpleGPTVision": "FL Simple GPT Vision",
     "FL_SendToDiscordWebhook": "FL Kytra Discord Webhook",
     "FL_HF_Character": "FL HF Character",
     "FL_CaptionToCSV": "FL Caption To CSV",
@@ -533,7 +462,6 @@ NODE_DISPLAY_NAME_MAPPINGS = {
     "FL_SamplerStrings": "FL Sampler String XYZ",
     "FL_SchedulerStrings": "FL Scheduler String XYZ",
     "FL_ImageCaptionLayoutPDF": "FL Image Caption Layout PDF",
-    "FL_Dalle3": "FL Dalle 3",
     "FL_SaveImages": "FL Save Images",
     "FL_LoadImage": "FL Load Image",
     "FL_PDFLoader": "FL PDF Loader",
@@ -581,25 +509,11 @@ NODE_DISPLAY_NAME_MAPPINGS = {
     "FL_VideoCut": "FL Video Cut Detector",
     "FL_JS": "FL JavaScript",
     "FL_HFDatasetDownloader": "FL HF Dataset Downloader",
-    "FL_WF_Agent": "FL Workflow Agent",
     "FL_BlackFrameReject": "FL Black Frame Reject",
-    "FL_PixVerseAPI": "FL PixVerse API",
-    "FL_Fal_Pixverse": "FL Fal Pixverse API",
-    "FL_Fal_Kontext": "FL Fal Kontext API",
-    "FL_Fal_GPTImage2_Edit": "FL Fal GPT-Image-2 Edit",
-    "FL_Fal_Gemini_ImageEdit": "FL Fal Gemini Image Edit",
-    "FL_Fal_Seedance_i2v": "FL Fal Seedance i2v",
-    "FL_Fal_Seedream_Edit": "FL Fal Seedream Edit",
-    "FL_Fal_SeedVR_Upscale": "FL Fal SeedVR Upscale",
-    "FL_Fal_Pixverse_Transition": "FL Fal Pixverse Transition",
-    "FL_Fal_Pixverse_LipSync": "FL Fal Pixverse LipSync",
-    "FL_Fal_Kling_AIAvatar": "FL Fal Kling AI Avatar",
-    "FL_Fal_Sora": "FL Fal Sora 2",
     "FL_PromptBasic": "FL Prompt Basic",
     "FL_PromptMulti": "FL Prompt Multi",
     "FL_PromptSelectorBasic": "FL Prompt Selector Basic",
     "FL_PaddingRemover": "FL Padding Remover",
-    "FL_GPT_Text": "FL GPT Text",
     "FL_GoogleCloudStorage": "FL Google Cloud Storage Uploader",
     "FL_StringToLoraName": "FL String To Lora Name",
     "FL_Switch": "FL Switch",
@@ -617,11 +531,7 @@ NODE_DISPLAY_NAME_MAPPINGS = {
     "FL_VideoCadenceCompile": "FL Video Cadence Compile",
     "FL_FILM": "FL FILM Frame Interpolation",
     "FL_RIFE": "FL RIFE Frame Interpolation",
-    "FL_GPT_Image1_ADV": "FL GPT Image1 ADV",
     "FL_ImageBatch": "FL Image Batch",
-    "FL_Hedra_API": "FL Hedra API",
-    "FL_RunwayImageAPI": "FL Runway Image API",
-    "FL_RunwayAct2": "FL Runway Act2",
     "FL_TextOverlayNode": "FL Text Overlay",
     "FL_SaveWebM": "FL Save WebM",
     "FL_ImageCrop": "FL Image Crop",
@@ -661,22 +571,6 @@ NODE_DISPLAY_NAME_MAPPINGS = {
     "FL_ShowText": "FL Show Text",
 }
 
-# Conditionally register google-genai nodes if the SDK loaded successfully
-if _GENAI_NODES_AVAILABLE:
-    NODE_CLASS_MAPPINGS.update({
-        "FL_GeminiImageEditor": FL_GeminiImageEditor,
-        "FL_GeminiImageGenADV": FL_GeminiImageGenADV,
-        "FL_GeminiTextAPI": FL_GeminiTextAPI,
-        "FL_Veo3VideoGen": FL_Veo3VideoGen,
-        "FL_VertexGemini25FlashImage": FL_VertexGemini25FlashImage,
-    })
-    NODE_DISPLAY_NAME_MAPPINGS.update({
-        "FL_GeminiImageEditor": "FL Gemini Image Editor",
-        "FL_GeminiImageGenADV": "FL Gemini Image Gen ADV",
-        "FL_GeminiTextAPI": "FL Gemini Text API",
-        "FL_Veo3VideoGen": "FL Vertex Veo3",
-        "FL_VertexGemini25FlashImage": "FL Vertex Gemini 2.5 Flash Image",
-    })
 
 
 ascii_art = """
