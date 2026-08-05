@@ -7,6 +7,8 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from ..utils import tensor_to_pil, pil_to_tensor
 
+from ._vae_helpers import safe_vae_decode
+
 class FL_KSamplerXYZPlot:
     # Positioning and style parameters
     CELL_MARGIN = 70
@@ -119,7 +121,12 @@ class FL_KSamplerXYZPlot:
             if input_type == "latent":
                 if latent_image is None:
                     raise ValueError("Latent input is selected, but no latent image is provided.")
-                input_list = [{"samples": latent_image["samples"][i:i+1]} for i in range(latent_image["samples"].shape[0])]
+                input_list = []
+                for i in range(latent_image["samples"].shape[0]):
+                    item = {}
+                    for k, v in latent_image.items():
+                        item[k] = v[i:i+1] if isinstance(v, torch.Tensor) else v
+                    input_list.append(item)
             elif input_type == "image":
                 if image is None:
                     raise ValueError("Image input is selected, but no image is provided.")
@@ -157,8 +164,7 @@ class FL_KSamplerXYZPlot:
                                               denoise=current_params["denoise"])[0]
 
                     if vae is not None:
-                        vae_decoder = VAEDecode()
-                        output_image = vae_decoder.decode(vae, samples)[0]
+                        output_image = safe_vae_decode(vae, samples, node_name="FL_KSamplerXYZPlot")
                         results.append(tensor_to_pil(output_image))
 
                 if z_axis != "none":

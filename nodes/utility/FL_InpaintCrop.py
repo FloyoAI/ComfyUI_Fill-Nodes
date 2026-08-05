@@ -146,17 +146,16 @@ class FL_InpaintCrop:
         padding = kernel_size // 2
         padded = F.pad(binary_mask_tensor.unsqueeze(0).unsqueeze(0), (padding, padding, padding, padding), mode='constant', value=1)
 
-        # Dilate
-        dilated = F.conv2d(padded, kernel, padding=0)
+        # Dilate - FIX: Cast padded to float() here
+        dilated = F.conv2d(padded.float(), kernel, padding=0)
         dilated = (dilated > 0).float()
 
         # Erode
         inverted = 1 - dilated
-        eroded_inv = F.conv2d(inverted, kernel, padding=0)
+        eroded_inv = F.conv2d(inverted, kernel, padding=padding)
         closed = 1 - (eroded_inv > 0).float()
 
-        # Remove padding
-        closed = closed[0, 0, padding:-padding, padding:-padding]
+        closed = closed[0, 0]
 
         # Fill holes (find isolated regions of 0s surrounded by 1s)
         h, w = closed.shape
@@ -200,6 +199,40 @@ class FL_InpaintCrop:
 
         return filled
 
+    def normalize_mask(self, mask, target_height, target_width, label):
+        if mask.dim() == 2:
+            mask = mask.unsqueeze(0)
+        elif mask.dim() == 3:
+            if mask.shape[0] == target_height and mask.shape[1] == target_width and mask.shape[-1] == 1:
+                mask = mask[..., 0].unsqueeze(0)
+        elif mask.dim() == 4:
+            if mask.shape[1] == 1:
+                mask = mask[:, 0]
+            elif mask.shape[-1] == 1:
+                mask = mask[..., 0]
+            elif mask.shape[1] <= 4 and mask.shape[-1] > 4:
+                mask = mask.float().mean(dim=1)
+            elif mask.shape[-1] <= 4:
+                mask = mask.float().mean(dim=-1)
+            else:
+                raise ValueError(f"Unsupported {label} shape: {mask.shape}")
+        else:
+            raise ValueError(f"Unsupported {label} shape: {mask.shape}")
+
+        if mask.dim() != 3:
+            raise ValueError(f"Unsupported {label} shape after normalization: {mask.shape}")
+
+        mask = mask.float()
+        if mask.shape[-2] != target_height or mask.shape[-1] != target_width:
+            mask = F.interpolate(
+                mask.reshape((-1, 1, mask.shape[-2], mask.shape[-1])),
+                size=(target_height, target_width),
+                mode='nearest'
+            ).squeeze(1)
+            print(f"[FL Inpaint Crop] Auto-resized {label} to {target_width}x{target_height}")
+
+        return torch.clamp(mask, 0.0, 1.0)
+
     # Simplified inpaint crop - clean and predictable
     def inpaint_crop(self, image, mask, context_factor, target_size, resize_mode, force_square, divisible_by, invert_mask, fill_mask_holes, use_gpu, optional_context_mask=None):
         """
@@ -218,13 +251,7 @@ class FL_InpaintCrop:
         original_mask = mask
         original_height, original_width = image.shape[1], image.shape[2]
 
-        # Validate mask size
-        if mask.shape[1] != image.shape[1] or mask.shape[2] != image.shape[2]:
-            non_zero_indices = torch.nonzero(mask[0], as_tuple=True)
-            if not non_zero_indices[0].size(0):
-                mask = torch.zeros_like(image[:, :, :, 0])
-            else:
-                raise ValueError("mask size must match image size")
+        mask = self.normalize_mask(mask, original_height, original_width, "mask")
 
         # Invert mask if requested
         if invert_mask:
@@ -257,13 +284,8 @@ class FL_InpaintCrop:
         # Determine context mask
         if optional_context_mask is None:
             context_mask = mask
-        elif optional_context_mask.shape[1] != image.shape[1] or optional_context_mask.shape[2] != image.shape[2]:
-            non_zero_indices = torch.nonzero(optional_context_mask[0], as_tuple=True)
-            if not non_zero_indices[0].size(0):
-                context_mask = mask
-            else:
-                raise ValueError("context_mask size must match image size")
         else:
+            optional_context_mask = self.normalize_mask(optional_context_mask, original_height, original_width, "context mask")
             context_mask = torch.clamp(optional_context_mask + mask, 0.0, 1.0)
 
         # Find mask bounds
@@ -298,22 +320,22 @@ class FL_InpaintCrop:
         if force_square:
             x_size = x_max - x_min + 1
             y_size = y_max - y_min + 1
-            target_size = max(x_size, y_size)
+            square_size = max(x_size, y_size)
 
             # Center the square
             x_mid = (x_min + x_max) // 2
             y_mid = (y_min + y_max) // 2
 
-            x_min = max(x_mid - target_size // 2, 0)
-            x_max = min(x_min + target_size - 1, original_width - 1)
-            y_min = max(y_mid - target_size // 2, 0)
-            y_max = min(y_min + target_size - 1, original_height - 1)
+            x_min = max(x_mid - square_size // 2, 0)
+            x_max = min(x_min + square_size - 1, original_width - 1)
+            y_min = max(y_mid - square_size // 2, 0)
+            y_max = min(y_min + square_size - 1, original_height - 1)
 
             # Adjust if we hit boundaries
             if x_max == original_width - 1:
-                x_min = max(0, x_max - target_size + 1)
+                x_min = max(0, x_max - square_size + 1)
             if y_max == original_height - 1:
-                y_min = max(0, y_max - target_size + 1)
+                y_min = max(0, y_max - square_size + 1)
 
             print(f"[FL Inpaint Crop] After square adjustment: x[{x_min}, {x_max}] y[{y_min}, {y_max}]")
 
@@ -446,6 +468,11 @@ class FL_Inpaint_Stitch:
         original_image = stitch['original_image']
         x = stitch['x']  # These are in ORIGINAL image coordinates - do NOT rescale!
         y = stitch['y']
+
+        # Expand original to match inpainted batch size
+        # e.g., 1 original + 4 inpainted variations → 4 copies of original
+        original_image = comfy.utils.repeat_to_batch_size(original_image, inpainted_image.shape[0])
+
         stitched_image = original_image.clone().movedim(-1, 1)
 
         inpaint_width = inpainted_image.shape[2]

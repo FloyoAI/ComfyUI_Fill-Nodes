@@ -1,5 +1,10 @@
+import logging
+
+logger = logging.getLogger("fl_fill_nodes")
+
 # AI NODES
 from .nodes.ai.FL_Fal_Gemini_ImageEdit import FL_Fal_Gemini_ImageEdit
+from .nodes.ai.FL_Fal_GPTImage2_Edit import FL_Fal_GPTImage2_Edit
 from .nodes.ai.FL_Fal_Kling_AIAvatar import FL_Fal_Kling_AIAvatar
 from .nodes.ai.FL_Fal_Kontext import FL_Fal_Kontext
 from .nodes.ai.FL_Fal_Pixverse import FL_Fal_Pixverse
@@ -9,16 +14,24 @@ from .nodes.ai.FL_Fal_Seedance_i2v import FL_Fal_Seedance_i2v
 from .nodes.ai.FL_Fal_Seedream_Edit import FL_Fal_Seedream_Edit
 from .nodes.ai.FL_Fal_SeedVR_Upscale import FL_Fal_SeedVR_Upscale
 from .nodes.ai.FL_Fal_Sora import FL_Fal_Sora
-from .nodes.ai.FL_GeminiImageEditor import FL_GeminiImageEditor
-from .nodes.ai.FL_GeminiImageGenADV import FL_GeminiImageGenADV
-from .nodes.ai.FL_GeminiTextAPI import FL_GeminiTextAPI
 from .nodes.ai.FL_GeminiVideoCaptioner import FL_GeminiVideoCaptioner
 from .nodes.ai.FL_Hedra_API import FL_Hedra_API
 from .nodes.ai.FL_PixVerseAPI import FL_PixVerseAPI
 from .nodes.ai.FL_RunwayAct2 import FL_RunwayAct2
 from .nodes.ai.FL_RunwayImageAPI import FL_RunwayImageAPI
-from .nodes.ai.FL_VertexGemini25FlashImage import FL_VertexGemini25FlashImage
-from .nodes.ai.FL_VertexVeo3 import FL_Veo3VideoGen
+
+# google-genai nodes — wrapped so SDK import errors don't kill the entire pack
+_GENAI_NODES_AVAILABLE = True
+try:
+    from .nodes.ai.FL_GeminiImageEditor import FL_GeminiImageEditor
+    from .nodes.ai.FL_GeminiImageGenADV import FL_GeminiImageGenADV
+    from .nodes.ai.FL_GeminiTextAPI import FL_GeminiTextAPI
+    from .nodes.ai.FL_VertexGemini25FlashImage import FL_VertexGemini25FlashImage
+    from .nodes.ai.FL_VertexVeo3 import FL_Veo3VideoGen
+except Exception as e:
+    _GENAI_NODES_AVAILABLE = False
+    logger.warning("Skipping Google Gemini/Vertex nodes due to SDK/import incompatibility: %s", e)
+    logger.info("Install a compatible google-genai version to enable these nodes.")
 
 # API_TOOLS NODES
 from .nodes.api_tools.FL_API_Base64_ImageLoader import FL_API_Base64_ImageLoader
@@ -40,6 +53,7 @@ from .nodes.audio.FL_Audio_Reactive_Speed import FL_Audio_Reactive_Speed
 from .nodes.audio.FL_Audio_Segment_Extractor import FL_Audio_Segment_Extractor
 from .nodes.audio.FL_Audio_Separation import FL_Audio_Separation
 from .nodes.audio.FL_Audio_Shot_Iterator import FL_Audio_Shot_Iterator
+from .nodes.audio.FL_AudioFrameCalculator import FL_AudioFrameCalculator
 
 # CAPTIONING NODES
 from .nodes.captioning.FL_CSVExtractor import FL_CSVExtractor
@@ -91,10 +105,16 @@ from .nodes.hugging_face.FL_HFHubModelUploader import FL_HFHubModelUploader
 from .nodes.hugging_face.FL_HF_Character import FL_HF_Character
 from .nodes.hugging_face.FL_HF_UploaderAbsolute import FL_HF_UploaderAbsolute
 
+# KARTEL NODES
+from .nodes.kartel.FL_KartelJobInput import FL_KartelJobInput
+from .nodes.kartel.FL_KartelJobOutput import FL_KartelJobOutput
+
 # IMAGE NODES
 from .nodes.image.FL_AnimeLineExtractor import FL_AnimeLineExtractor
 from .nodes.image.FL_ApplyMask import FL_ApplyMask
 from .nodes.image.FL_BlackFrameReject import FL_BlackFrameReject
+from .nodes.image.FL_CoTracker import FL_CoTracker
+from .nodes.image.FL_CreateShapeImageOnPath import FL_CreateShapeImageOnPath
 from .nodes.image.FL_ImageAddNoise import FL_ImageAddNoise
 from .nodes.image.FL_ImageAdjuster import FL_ImageAdjuster
 from .nodes.image.FL_ImageAspectCropper import FL_ImageAspectCropper
@@ -103,9 +123,12 @@ from .nodes.image.FL_ImageBatchListConverter import FL_ImageListToImageBatch, FL
 from .nodes.image.FL_ImageBatchToGrid import FL_ImageBatchToGrid
 from .nodes.image.FL_ImageNotes import FL_ImageNotes
 from .nodes.image.FL_ImageOverlay import FL_ImageOverlay
+from .nodes.image.FL_ImageReplace import FL_ImageReplace
 from .nodes.image.FL_ImageSelector import FL_ImageSelector
 from .nodes.image.FL_ImagePicker import FL_ImagePicker
+from .nodes.image.FL_RegionPNGOverlay import FL_RegionPNGOverlay
 from .nodes.image.FL_ImageSlicer import FL_ImageSlicer
+from .nodes.image.FL_ImageToMask import FL_ImageToMask
 from .nodes.image.FL_Image_AddToBatch import FL_ImageAddToBatch
 from .nodes.image.FL_Image_Blank import FL_ImageBlank
 from .nodes.image.FL_Image_Crop import FL_ImageCrop
@@ -122,8 +145,14 @@ from .nodes.image.FL_SaveWebpImages import FL_SaveWebPImage
 
 # KSAMPLERS NODES
 from .nodes.ksamplers.FL_KsamplerBasic import FL_KsamplerBasic
+from .nodes.ksamplers.FL_KsamplerContextWindow import FL_KsamplerContextWindow
 from .nodes.ksamplers.FL_KsamplerPlus import FL_KsamplerPlus
 from .nodes.ksamplers.FL_KsamplerPlusV2 import FL_KsamplerPlusV2
+from .nodes.ksamplers.FL_KsamplerSigma import FL_KsamplerSigma
+from .nodes.ksamplers.FL_KsamplerSEG_Regions import FL_KsamplerSEG_Regions
+from .nodes.ksamplers.FL_KsamplerSEG_Captioner import FL_KsamplerSEG_Captioner
+from .nodes.ksamplers.FL_KsamplerSEG_Encoder import FL_KsamplerSEG_Encoder
+from .nodes.ksamplers.FL_KsamplerSEG import FL_KsamplerSEG
 from .nodes.ksamplers.FL_KsamplerSettings import FL_KsamplerSettings
 from .nodes.ksamplers.FL_SamplerStrings import FL_SamplerStrings
 from .nodes.ksamplers.FL_SchedulerStrings import FL_SchedulerStrings
@@ -171,6 +200,8 @@ from .nodes.utility.FL_RandomRange import FL_RandomNumber
 from .nodes.utility.FL_RandomShapeGenerator import FL_RandomShapeGenerator
 from .nodes.utility.FL_SD_Slices import FL_SDUltimate_Slices
 from .nodes.utility.FL_SeparateMasks import FL_SeparateMaskComponents
+from .nodes.utility.FL_ShowText import FL_ShowText
+from .nodes.utility.FL_StringToLoraName import FL_StringToLoraName
 from .nodes.utility.FL_Switch import FL_Switch
 from .nodes.utility.FL_Switch_Big import FL_Switch_Big
 from .nodes.utility.FL_SystemCheck import FL_SystemCheck
@@ -180,6 +211,7 @@ from .nodes.utility.FL_VideoCropNStitch import FL_VideoRecompose
 
 # VFX NODES
 from .nodes.vfx.FL_Ascii import FL_Ascii
+from .nodes.vfx.FL_DepthBlur import FL_DepthBlur
 from .nodes.vfx.FL_Dither import FL_Dither
 from .nodes.vfx.FL_Glitch import FL_Glitch
 from .nodes.vfx.FL_HalfTone import FL_HalftonePattern
@@ -219,6 +251,8 @@ from .nodes.wip.FL_WanVideoContinue import FL_WanVideoContinue
 from .nodes.wip.FL_WanVideoBlender import FL_WanVideoBlender
 from .nodes.wip.FL_WanVideoBlender3Way import FL_WanVideoBlender3Way
 from .nodes.wip.FL_WanVideoContinuationBlender import FL_WanVideoContinuationBlender
+from .nodes.wip.FL_ZImageControlNetPatch import FL_ZImageControlNetPatch
+from .nodes.wip.FL_LTXVMaskedICLoRAGuide import FL_LTXVMaskedICLoRAGuide
 
 NODE_CLASS_MAPPINGS = {
     "FL_SaveWebM": FL_SaveWebM,
@@ -229,7 +263,6 @@ NODE_CLASS_MAPPINGS = {
     "FL_VideoCaptionSaver": FL_VideoCaptionSaver,
     "FL_ImageDimensionDisplay": FL_ImageDimensionDisplay,
     "FL_GeminiVideoCaptioner": FL_GeminiVideoCaptioner,
-    "FL_GeminiImageEditor": FL_GeminiImageEditor,
     "FL_GPT_Image1": FL_GPT_Image1,
     "FL_ImagePixelator": FL_ImagePixelator,
     "FL_ImageAddToBatch": FL_ImageAddToBatch,
@@ -244,6 +277,7 @@ NODE_CLASS_MAPPINGS = {
     "FL_HexagonalPattern": FL_HexagonalPattern,
     "FL_NFTGenerator": FL_NFTGenerator,
     "FL_HalftonePattern": FL_HalftonePattern,
+    "FL_DepthBlur": FL_DepthBlur,
     "FL_RandomNumber": FL_RandomNumber,
     "FL_PromptSelector": FL_PromptSelector,
     "FL_Shadertoy": FL_Shadertoy,
@@ -282,6 +316,12 @@ NODE_CLASS_MAPPINGS = {
     "FL_KsamplerPlus": FL_KsamplerPlus,
     "FL_KsamplerPlusV2": FL_KsamplerPlusV2,
     "FL_KsamplerBasic": FL_KsamplerBasic,
+    "FL_KsamplerContextWindow": FL_KsamplerContextWindow,
+    "FL_KsamplerSigma": FL_KsamplerSigma,
+    "FL_KsamplerSEG_Regions": FL_KsamplerSEG_Regions,
+    "FL_KsamplerSEG_Captioner": FL_KsamplerSEG_Captioner,
+    "FL_KsamplerSEG_Encoder": FL_KsamplerSEG_Encoder,
+    "FL_KsamplerSEG": FL_KsamplerSEG,
     "FL_FractalKSampler": FL_FractalKSampler,
     "FL_UpscaleModel": FL_UpscaleModel,
     "FL_SaveCSV": FL_SaveCSV,
@@ -316,7 +356,11 @@ NODE_CLASS_MAPPINGS = {
     "FL_ImageSelector": FL_ImageSelector,
     "FL_ImagePicker": FL_ImagePicker,
     "FL_ImageOverlay": FL_ImageOverlay,
+    "FL_RegionPNGOverlay": FL_RegionPNGOverlay,
+    "FL_ImageReplace": FL_ImageReplace,
     "FL_ImageAspectCropper": FL_ImageAspectCropper,
+    "FL_CoTracker": FL_CoTracker,
+    "FL_CreateShapeImageOnPath": FL_CreateShapeImageOnPath,
     "FL_HF_UploaderAbsolute": FL_HF_UploaderAbsolute,
     "FL_ImageListToImageBatch": FL_ImageListToImageBatch,
     "FL_ImageBatchToImageList": FL_ImageBatchToImageList,
@@ -333,7 +377,6 @@ NODE_CLASS_MAPPINGS = {
     "FL_AnimeLineExtractor": FL_AnimeLineExtractor,
     "FL_ClipScanner": FL_ClipScanner,
     "FL_VideoCut": FL_VideoCut,
-    "FL_GeminiTextAPI": FL_GeminiTextAPI,
     "FL_JS": FL_JS,
     "FL_HFDatasetDownloader": FL_HFDatasetDownloader,
     "FL_WF_Agent": FL_WF_Agent,
@@ -341,6 +384,7 @@ NODE_CLASS_MAPPINGS = {
     "FL_PixVerseAPI": FL_PixVerseAPI,
     "FL_Fal_Pixverse": FL_Fal_Pixverse,
     "FL_Fal_Kontext": FL_Fal_Kontext,
+    "FL_Fal_GPTImage2_Edit": FL_Fal_GPTImage2_Edit,
     "FL_Fal_Gemini_ImageEdit": FL_Fal_Gemini_ImageEdit,
     "FL_Fal_Seedance_i2v": FL_Fal_Seedance_i2v,
     "FL_Fal_Seedream_Edit": FL_Fal_Seedream_Edit,
@@ -355,6 +399,7 @@ NODE_CLASS_MAPPINGS = {
     "FL_PaddingRemover": FL_PaddingRemover,
     "FL_GPT_Text": FL_GPT_Text,
     "FL_GoogleCloudStorage": FL_GoogleCloudStorage,
+    "FL_StringToLoraName": FL_StringToLoraName,
     "FL_Switch": FL_Switch,
     "FL_Switch_Big": FL_Switch_Big,
     "FL_PasteByMask": FL_PasteByMask,
@@ -370,20 +415,20 @@ NODE_CLASS_MAPPINGS = {
     "FL_WanVaceToVideoMultiRef": FL_WanVaceToVideoMultiRef,
     "FL_RIFE": FL_RIFE,
     "FL_FILM": FL_FILM,
-    "FL_GeminiImageGenADV": FL_GeminiImageGenADV,
     "FL_GPT_Image1_ADV": FL_GPT_Image1_ADV,
     "FL_ImageBatch": FL_ImageBatch,
     "FL_Hedra_API": FL_Hedra_API,
     "FL_RunwayImageAPI": FL_RunwayImageAPI,
     "FL_RunwayAct2": FL_RunwayAct2,
     "FL_ImageCrop": FL_ImageCrop,
+    "FL_ImageToMask": FL_ImageToMask,
     "FL_WanFirstLastFrameToVideo": FL_WanFirstLastFrameToVideo,
     "FL_WanVideoContinue": FL_WanVideoContinue,
     "FL_WanVideoBlender": FL_WanVideoBlender,
     "FL_WanVideoBlender3Way": FL_WanVideoBlender3Way,
     "FL_WanVideoContinuationBlender": FL_WanVideoContinuationBlender,
-    "FL_Veo3VideoGen": FL_Veo3VideoGen,
-    "FL_VertexGemini25FlashImage": FL_VertexGemini25FlashImage,
+    "FL_ZImageControlNetPatch": FL_ZImageControlNetPatch,
+    "FL_LTXVMaskedICLoRAGuide": FL_LTXVMaskedICLoRAGuide,
     "FL_SaveRGBAAnimatedWebP": FL_SaveRGBAAnimatedWebP,
     "FL_Audio_BPM_Analyzer": FL_Audio_BPM_Analyzer,
     "FL_Audio_Beat_Visualizer": FL_Audio_Beat_Visualizer,
@@ -400,12 +445,16 @@ NODE_CLASS_MAPPINGS = {
     "FL_Audio_Segment_Extractor": FL_Audio_Segment_Extractor,
     "FL_Audio_Separation": FL_Audio_Separation,
     "FL_Audio_Shot_Iterator": FL_Audio_Shot_Iterator,
+    "FL_AudioFrameCalculator": FL_AudioFrameCalculator,
     "FL_QwenImageEditStrength": FL_QwenImageEditStrength,
     "FL_IntToFloat": FL_IntToFloat,
     "FL_FloatToInt": FL_FloatToInt,
     "FL_AnimatedShapePatterns": FL_AnimatedShapePatterns,
     "FL_PathAnimator": FL_PathAnimator,
     "FL_RandomShapeGenerator": FL_RandomShapeGenerator,
+    "FL_KartelJobInput": FL_KartelJobInput,
+    "FL_KartelJobOutput": FL_KartelJobOutput,
+    "FL_ShowText": FL_ShowText,
 }
 
 NODE_DISPLAY_NAME_MAPPINGS = {
@@ -415,7 +464,6 @@ NODE_DISPLAY_NAME_MAPPINGS = {
     "FL_VideoCaptionSaver": "FL Video Caption Saver",
     "FL_ImageDimensionDisplay": "FL Image Size",
     "FL_GeminiVideoCaptioner": "FL Gemini Video Captioner",
-    "FL_GeminiImageEditor": "FL Gemini Image Editor",
     "FL_GPT_Image1": "FL GPT Image-1",
     "FL_ImagePixelator": "FL Image Pixelator",
     "FL_ImageAddToBatch": "FL Image Add To Batch",
@@ -430,6 +478,7 @@ NODE_DISPLAY_NAME_MAPPINGS = {
     "FL_HexagonalPattern": "FL Hexagonal Pattern",
     "FL_NFTGenerator": "FL NFT Generator",
     "FL_HalftonePattern": "FL Halftone",
+    "FL_DepthBlur": "FL Depth Blur",
     "FL_RandomNumber": "FL Random Number",
     "FL_PromptSelector": "FL Prompt Selector",
     "FL_PromptSelectorBasic": "FL Prompt Selector Basic",
@@ -469,6 +518,12 @@ NODE_DISPLAY_NAME_MAPPINGS = {
     "FL_KsamplerPlus": "FL KSampler Plus",
     "FL_KsamplerPlusV2": "FL KSampler Plus V2",
     "FL_KsamplerBasic": "FL KSampler Basic",
+    "FL_KsamplerContextWindow": "FL Context Window KSampler",
+    "FL_KsamplerSigma": "FL KSampler Sigma",
+    "FL_KsamplerSEG_Regions": "FL KSampler SEG Regions",
+    "FL_KsamplerSEG_Captioner": "FL KSampler SEG Captioner",
+    "FL_KsamplerSEG_Encoder": "FL KSampler SEG Encoder",
+    "FL_KsamplerSEG": "FL KSampler SEG",
     "FL_FractalKSampler": "FL Fractal KSampler",
     "FL_UpscaleModel": "FL Upscale Model",
     "FL_SaveCSV": "FL Save CSV",
@@ -503,7 +558,11 @@ NODE_DISPLAY_NAME_MAPPINGS = {
     "FL_ImageSelector": "FL Image Selector",
     "FL_ImagePicker": "FL Image Picker",
     "FL_ImageOverlay": "FL Image Overlay",
+    "FL_RegionPNGOverlay": "FL Region PNG Overlay",
+    "FL_ImageReplace": "FL Image Replace",
     "FL_ImageAspectCropper": "FL Image Aspect Cropper",
+    "FL_CoTracker": "FL CoTracker",
+    "FL_CreateShapeImageOnPath": "FL Create Shape Image On Path",
     "FL_HF_UploaderAbsolute": "FL HF Uploader Absolute",
     "FL_ImageListToImageBatch": "FL Image List To Image Batch",
     "FL_ImageBatchToImageList": "FL Image Batch To Image List",
@@ -520,7 +579,6 @@ NODE_DISPLAY_NAME_MAPPINGS = {
     "FL_AnimeLineExtractor": "FL Anime Line Extractor",
     "FL_ClipScanner": "FL Clip Scanner (Kytra)",
     "FL_VideoCut": "FL Video Cut Detector",
-    "FL_GeminiTextAPI": "FL Gemini Text API",
     "FL_JS": "FL JavaScript",
     "FL_HFDatasetDownloader": "FL HF Dataset Downloader",
     "FL_WF_Agent": "FL Workflow Agent",
@@ -528,6 +586,7 @@ NODE_DISPLAY_NAME_MAPPINGS = {
     "FL_PixVerseAPI": "FL PixVerse API",
     "FL_Fal_Pixverse": "FL Fal Pixverse API",
     "FL_Fal_Kontext": "FL Fal Kontext API",
+    "FL_Fal_GPTImage2_Edit": "FL Fal GPT-Image-2 Edit",
     "FL_Fal_Gemini_ImageEdit": "FL Fal Gemini Image Edit",
     "FL_Fal_Seedance_i2v": "FL Fal Seedance i2v",
     "FL_Fal_Seedream_Edit": "FL Fal Seedream Edit",
@@ -542,6 +601,7 @@ NODE_DISPLAY_NAME_MAPPINGS = {
     "FL_PaddingRemover": "FL Padding Remover",
     "FL_GPT_Text": "FL GPT Text",
     "FL_GoogleCloudStorage": "FL Google Cloud Storage Uploader",
+    "FL_StringToLoraName": "FL String To Lora Name",
     "FL_Switch": "FL Switch",
     "FL_Switch_Big": "FL Switch Big",
     "FL_PasteByMask": "FL Paste By Mask",
@@ -557,7 +617,6 @@ NODE_DISPLAY_NAME_MAPPINGS = {
     "FL_VideoCadenceCompile": "FL Video Cadence Compile",
     "FL_FILM": "FL FILM Frame Interpolation",
     "FL_RIFE": "FL RIFE Frame Interpolation",
-    "FL_GeminiImageGenADV": "FL Gemini Image Gen ADV",
     "FL_GPT_Image1_ADV": "FL GPT Image1 ADV",
     "FL_ImageBatch": "FL Image Batch",
     "FL_Hedra_API": "FL Hedra API",
@@ -566,13 +625,14 @@ NODE_DISPLAY_NAME_MAPPINGS = {
     "FL_TextOverlayNode": "FL Text Overlay",
     "FL_SaveWebM": "FL Save WebM",
     "FL_ImageCrop": "FL Image Crop",
+    "FL_ImageToMask": "FL Image To Mask",
     "FL_WanFirstLastFrameToVideo": "FL Wan First Frame Last Frame",
     "FL_WanVideoContinue": "FL Wan Video Continue",
     "FL_WanVideoBlender": "FL Wan Video Blender",
     "FL_WanVideoBlender3Way": "FL Wan Video Blender 3-Way",
     "FL_WanVideoContinuationBlender": "FL Wan Video Continuation Blender",
-    "FL_Veo3VideoGen": "FL Vertex Veo3",
-    "FL_VertexGemini25FlashImage": "FL Vertex Gemini 2.5 Flash Image",
+    "FL_ZImageControlNetPatch": "FL Z-Image ControlNet Patch Loader",
+    "FL_LTXVMaskedICLoRAGuide": "FL LTXV Masked IC-LoRA Guide",
     "FL_SaveRGBAAnimatedWebP": "FL Save RGBA Animated WebP",
     "FL_Audio_BPM_Analyzer": "FL Audio BPM Analyzer",
     "FL_Audio_Beat_Visualizer": "FL Audio Beat Visualizer",
@@ -589,13 +649,34 @@ NODE_DISPLAY_NAME_MAPPINGS = {
     "FL_Audio_Segment_Extractor": "FL Audio Segment Extractor",
     "FL_Audio_Separation": "FL Audio Separation",
     "FL_Audio_Shot_Iterator": "FL Audio Shot Iterator",
+    "FL_AudioFrameCalculator": "FL Audio Frame Calculator",
     "FL_QwenImageEditStrength": "FL Qwen Image Edit with Strength",
     "FL_IntToFloat": "FL Int to Float",
     "FL_FloatToInt": "FL Float to Int",
     "FL_AnimatedShapePatterns": "FL Animated Shape Patterns",
     "FL_PathAnimator": "FL Path Animator",
     "FL_RandomShapeGenerator": "FL Random Shape Generator",
+    "FL_KartelJobInput": "FL Kartel Job Input",
+    "FL_KartelJobOutput": "FL Kartel Job Output",
+    "FL_ShowText": "FL Show Text",
 }
+
+# Conditionally register google-genai nodes if the SDK loaded successfully
+if _GENAI_NODES_AVAILABLE:
+    NODE_CLASS_MAPPINGS.update({
+        "FL_GeminiImageEditor": FL_GeminiImageEditor,
+        "FL_GeminiImageGenADV": FL_GeminiImageGenADV,
+        "FL_GeminiTextAPI": FL_GeminiTextAPI,
+        "FL_Veo3VideoGen": FL_Veo3VideoGen,
+        "FL_VertexGemini25FlashImage": FL_VertexGemini25FlashImage,
+    })
+    NODE_DISPLAY_NAME_MAPPINGS.update({
+        "FL_GeminiImageEditor": "FL Gemini Image Editor",
+        "FL_GeminiImageGenADV": "FL Gemini Image Gen ADV",
+        "FL_GeminiTextAPI": "FL Gemini Text API",
+        "FL_Veo3VideoGen": "FL Vertex Veo3",
+        "FL_VertexGemini25FlashImage": "FL Vertex Gemini 2.5 Flash Image",
+    })
 
 
 ascii_art = """
