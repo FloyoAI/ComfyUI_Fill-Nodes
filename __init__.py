@@ -22,20 +22,12 @@ from .nodes.audio.FL_AudioFrameCalculator import FL_AudioFrameCalculator
 
 # CAPTIONING NODES
 from .nodes.captioning.FL_CSVExtractor import FL_CSVExtractor
-from .nodes.captioning.FL_CaptionToCSV import FL_CaptionToCSV
-from .nodes.captioning.FL_Caption_Saver_V2 import FL_CaptionSaver_V2
-from .nodes.captioning.FL_ImageCaptionLayout import FL_ImageCaptionLayout
-from .nodes.captioning.FL_ImageCaptionLayoutPDF import FL_ImageCaptionLayoutPDF
 from .nodes.captioning.FL_Image_Caption_Saver import FL_ImageCaptionSaver
-from .nodes.captioning.FL_LoadCSV import FL_LoadCSV
-from .nodes.captioning.FL_MirrorAndAppendCaptions import FL_MirrorAndAppendCaptions
 from .nodes.captioning.FL_OllamaCaptioner import FL_OllamaCaptioner
 from .nodes.captioning.FL_SaveCSV import FL_SaveCSV
 from .nodes.captioning.FL_Video_Caption_Saver import FL_VideoCaptionSaver
-from .nodes.captioning.FL_WordFrequencyGraph import FL_WordFrequencyGraph
 
 # DISCORD NODES
-from .nodes.discord.FL_DiscordWebhook import FL_SendToDiscordWebhook
 
 # EXPERIMENTS NODES
 from .nodes.experiments.FL_BatchAligned import FL_BatchAlign
@@ -44,8 +36,6 @@ from .nodes.experiments.FL_GradGen import FL_GradGenerator
 from .nodes.experiments.FL_NFTGenerator import FL_NFTGenerator
 
 # FILE_OPERATIONS NODES
-from .nodes.file_operations.FL_ZipDirectory import FL_ZipDirectory
-from .nodes.file_operations.FL_ZipSave import FL_ZipSave
 
 # GAMES NODES
 from .nodes.games.FL_BulletHellGame import FL_BulletHellGame
@@ -53,18 +43,13 @@ from .nodes.games.FL_TetrisGame import FL_TetrisGame
 
 # GOOGLE_DRIVE NODES
 from .nodes.google_drive.FL_GoogleCloudStorage import FL_GoogleCloudStorage
-from .nodes.google_drive.FL_GoogleDriveDownloader import FL_GoogleDriveDownloader
 from .nodes.google_drive.FL_GoogleDriveImageDownloader import FL_GoogleDriveImageDownloader
 
 # HUGGING_FACE NODES
 from .nodes.hugging_face.FL_HFDatasetDownloader import FL_HFDatasetDownloader
-from .nodes.hugging_face.FL_HFHubModelUploader import FL_HFHubModelUploader
-from .nodes.hugging_face.FL_HF_Character import FL_HF_Character
-from .nodes.hugging_face.FL_HF_UploaderAbsolute import FL_HF_UploaderAbsolute
 
 # KARTEL NODES
 from .nodes.kartel.FL_KartelJobInput import FL_KartelJobInput
-from .nodes.kartel.FL_KartelJobOutput import FL_KartelJobOutput
 
 # IMAGE NODES
 from .nodes.image.FL_AnimeLineExtractor import FL_AnimeLineExtractor
@@ -90,12 +75,10 @@ from .nodes.image.FL_Image_AddToBatch import FL_ImageAddToBatch
 from .nodes.image.FL_Image_Blank import FL_ImageBlank
 from .nodes.image.FL_Image_Crop import FL_ImageCrop
 from .nodes.image.FL_Image_Dimension_Display import FL_ImageDimensionDisplay
-from .nodes.image.FL_Image_Randomizer import FL_ImageRandomizer
 from .nodes.image.FL_LoadImage import FL_LoadImage
 from .nodes.image.FL_PaddingRemover import FL_PaddingRemover
 from .nodes.image.FL_ReplaceColor import FL_ReplaceColor
 from .nodes.image.FL_SaveAndDisplayImage import FL_SaveAndDisplayImage
-from .nodes.image.FL_SaveImages import FL_SaveImages
 from .nodes.image.FL_SaveRGBAAnimatedWebP import FL_SaveRGBAAnimatedWebP
 from .nodes.image.FL_SaveWebM import FL_SaveWebM
 from .nodes.image.FL_SaveWebpImages import FL_SaveWebPImage
@@ -121,7 +104,6 @@ from .nodes.loaders.FL_NodePackLoader import FL_NodePackLoader
 from .nodes.loaders.FL_UpscaleModel import FL_UpscaleModel
 
 # PDF NODES
-from .nodes.pdf.FL_BulkPDFLoader import FL_BulkPDFLoader
 from .nodes.pdf.FL_ImagesToPDF import FL_ImagesToPDF
 from .nodes.pdf.FL_PDFEncryptor import FL_PDFEncryptor
 from .nodes.pdf.FL_PDFImageExtractor import FL_PDFImageExtractor
@@ -141,13 +123,11 @@ from .nodes.prompting.FL_PromptSelectorBasic import FL_PromptSelectorBasic
 
 # UTILITY NODES
 from .nodes.utility.FL_ClipScanner import FL_ClipScanner
-from .nodes.utility.FL_DirectoryCrawl import FL_DirectoryCrawl
 from .nodes.utility.FL_Float import FL_Float
 from .nodes.utility.FL_InpaintCrop import FL_InpaintCrop
 from .nodes.utility.FL_InpaintCrop import FL_Inpaint_Stitch
 from .nodes.utility.FL_JS import FL_JS
 from .nodes.utility.FL_Math import FL_Math
-from .nodes.utility.FL_ModelInspector import FL_ModelInspector
 from .nodes.utility.FL_NumberConverter import FL_IntToFloat, FL_FloatToInt
 from .nodes.utility.FL_Padding import FL_Padding
 from .nodes.utility.FL_PasteByMask import FL_PasteByMask
@@ -186,13 +166,10 @@ from .nodes.vfx.FL_TextOverlay import FL_TextOverlayNode
 
 # VIDEO NODES
 from .nodes.video.FL_FILM import FL_FILM
-from .nodes.video.FL_ProResVideo import FL_ProResVideo
 from .nodes.video.FL_RIFE import FL_RIFE
 from .nodes.video.FL_VideoBatchSplitter import FL_VideoBatchSplitter
 from .nodes.video.FL_VideoCadence import FL_VideoCadence
-from .nodes.video.FL_VideoCadenceCompile import FL_VideoCadenceCompile
 from .nodes.video.FL_VideoCrossfade import FL_VideoCrossfade
-from .nodes.video.FL_VideoCut import FL_VideoCut
 from .nodes.video.FL_VideoTrim import FL_VideoTrim
 
 # WIP NODES
@@ -214,17 +191,14 @@ NODE_CLASS_MAPPINGS = {
     "FL_SaveWebM": FL_SaveWebM,
     "FL_TextOverlayNode": FL_TextOverlayNode,
     "FL_ImageBlank": FL_ImageBlank,
-    "FL_ImageRandomizer": FL_ImageRandomizer,
     "FL_ImageCaptionSaver": FL_ImageCaptionSaver,
     "FL_VideoCaptionSaver": FL_VideoCaptionSaver,
     "FL_ImageDimensionDisplay": FL_ImageDimensionDisplay,
     "FL_ImagePixelator": FL_ImagePixelator,
     "FL_ImageAddToBatch": FL_ImageAddToBatch,
-    "FL_DirectoryCrawl": FL_DirectoryCrawl,
     "FL_Ascii": FL_Ascii,
     "FL_ReplaceColor": FL_ReplaceColor,
     "FL_ImageAddNoise": FL_ImageAddNoise,
-    "FL_WordFrequencyGraph": FL_WordFrequencyGraph,
     "FL_Glitch": FL_Glitch,
     "FL_Ripple": FL_Ripple,
     "FL_PixelSort": FL_PixelSort,
@@ -256,15 +230,7 @@ NODE_CLASS_MAPPINGS = {
     "FL_SystemCheck": FL_SystemCheck,
     "FL_ColorPicker": FL_ColorPicker,
     "FL_GradGenerator": FL_GradGenerator,
-    "FL_MirrorAndAppendCaptions": FL_MirrorAndAppendCaptions,
-    "FL_ImageCaptionLayout": FL_ImageCaptionLayout,
-    "FL_HFHubModelUploader": FL_HFHubModelUploader,
-    "FL_ZipDirectory": FL_ZipDirectory,
-    "FL_ZipSave": FL_ZipSave,
     "FL_TimeLine": FL_TimeLine,
-    "FL_SendToDiscordWebhook": FL_SendToDiscordWebhook,
-    "FL_HF_Character": FL_HF_Character,
-    "FL_CaptionToCSV": FL_CaptionToCSV,
     "FL_KsamplerPlus": FL_KsamplerPlus,
     "FL_KsamplerPlusV2": FL_KsamplerPlusV2,
     "FL_KsamplerBasic": FL_KsamplerBasic,
@@ -277,13 +243,10 @@ NODE_CLASS_MAPPINGS = {
     "FL_FractalKSampler": FL_FractalKSampler,
     "FL_UpscaleModel": FL_UpscaleModel,
     "FL_SaveCSV": FL_SaveCSV,
-    "FL_LoadCSV": FL_LoadCSV,
     "FL_CSVExtractor": FL_CSVExtractor,
     "FL_KSamplerXYZPlot": FL_KSamplerXYZPlot,
     "FL_SamplerStrings": FL_SamplerStrings,
     "FL_SchedulerStrings": FL_SchedulerStrings,
-    "FL_ImageCaptionLayoutPDF": FL_ImageCaptionLayoutPDF,
-    "FL_SaveImages": FL_SaveImages,
     "FL_LoadImage": FL_LoadImage,
     "FL_PDFLoader": FL_PDFLoader,
     "FL_PDFToImages": FL_PDFToImages,
@@ -292,13 +255,11 @@ NODE_CLASS_MAPPINGS = {
     "FL_PDFMerger": FL_PDFMerger,
     "FL_PDFTextExtractor": FL_PDFTextExtractor,
     "FL_PDFImageExtractor": FL_PDFImageExtractor,
-    "FL_BulkPDFLoader": FL_BulkPDFLoader,
     "FL_TextToPDF": FL_TextToPDF,
     "FL_PDFEncryptor": FL_PDFEncryptor,
     "FL_SaveAndDisplayImage": FL_SaveAndDisplayImage,
     "FL_OllamaCaptioner": FL_OllamaCaptioner,
     "FL_ImageAdjuster": FL_ImageAdjuster,
-    "FL_CaptionSaver_V2": FL_CaptionSaver_V2,
     "FL_PathTypeChecker": FL_PathTypeChecker,
     "FL_SaveWebPImage(SaveImage)": FL_SaveWebPImage,
     "FL_MadLibGenerator": FL_MadLibGenerator,
@@ -312,14 +273,11 @@ NODE_CLASS_MAPPINGS = {
     "FL_ImageAspectCropper": FL_ImageAspectCropper,
     "FL_CoTracker": FL_CoTracker,
     "FL_CreateShapeImageOnPath": FL_CreateShapeImageOnPath,
-    "FL_HF_UploaderAbsolute": FL_HF_UploaderAbsolute,
     "FL_ImageListToImageBatch": FL_ImageListToImageBatch,
     "FL_ImageBatchToImageList": FL_ImageBatchToImageList,
     "FL_ImageBatchToGrid": FL_ImageBatchToGrid,
     "FL_ApplyMask": FL_ApplyMask,
-    "FL_ProResVideo": FL_ProResVideo,
     "FL_Padding": FL_Padding,
-    "FL_GoogleDriveDownloader": FL_GoogleDriveDownloader,
     "FL_NodeLoader": FL_NodeLoader,
     "FL_NodePackLoader": FL_NodePackLoader,
     "FL_API_Base64_ImageLoader": FL_API_Base64_ImageLoader,
@@ -327,7 +285,6 @@ NODE_CLASS_MAPPINGS = {
     "FL_GoogleDriveImageDownloader": FL_GoogleDriveImageDownloader,
     "FL_AnimeLineExtractor": FL_AnimeLineExtractor,
     "FL_ClipScanner": FL_ClipScanner,
-    "FL_VideoCut": FL_VideoCut,
     "FL_JS": FL_JS,
     "FL_HFDatasetDownloader": FL_HFDatasetDownloader,
     "FL_BlackFrameReject": FL_BlackFrameReject,
@@ -340,7 +297,6 @@ NODE_CLASS_MAPPINGS = {
     "FL_Switch": FL_Switch,
     "FL_Switch_Big": FL_Switch_Big,
     "FL_PasteByMask": FL_PasteByMask,
-    "FL_ModelInspector": FL_ModelInspector,
     "FL_Float": FL_Float,
     "FL_UnloadModel": FL_UnloadModel,
     "FL_UnloadAllModels": FL_UnloadAllModels,
@@ -348,7 +304,6 @@ NODE_CLASS_MAPPINGS = {
     "FL_VideoBatchSplitter": FL_VideoBatchSplitter,
     "FL_VideoCrossfade": FL_VideoCrossfade,
     "FL_VideoCadence": FL_VideoCadence,
-    "FL_VideoCadenceCompile": FL_VideoCadenceCompile,
     "FL_WanVaceToVideoMultiRef": FL_WanVaceToVideoMultiRef,
     "FL_RIFE": FL_RIFE,
     "FL_FILM": FL_FILM,
@@ -386,23 +341,19 @@ NODE_CLASS_MAPPINGS = {
     "FL_PathAnimator": FL_PathAnimator,
     "FL_RandomShapeGenerator": FL_RandomShapeGenerator,
     "FL_KartelJobInput": FL_KartelJobInput,
-    "FL_KartelJobOutput": FL_KartelJobOutput,
     "FL_ShowText": FL_ShowText,
 }
 
 NODE_DISPLAY_NAME_MAPPINGS = {
     "FL_ImageBlank": "FL Image Blank",
-    "FL_ImageRandomizer": "FL Image Randomizer",
     "FL_ImageCaptionSaver": "FL Image Caption Saver",
     "FL_VideoCaptionSaver": "FL Video Caption Saver",
     "FL_ImageDimensionDisplay": "FL Image Size",
     "FL_ImagePixelator": "FL Image Pixelator",
     "FL_ImageAddToBatch": "FL Image Add To Batch",
-    "FL_DirectoryCrawl": "FL Directory Crawl",
     "FL_Ascii": "FL Ascii",
     "FL_ReplaceColor": "FL Replace Color",
     "FL_ImageAddNoise": "FL Image Add Noise",
-    "FL_WordFrequencyGraph": "FL Word Frequency Graph",
     "FL_Glitch": "FL Glitch",
     "FL_Ripple": "FL Ripple",
     "FL_PixelSort": "FL PixelSort",
@@ -435,15 +386,7 @@ NODE_DISPLAY_NAME_MAPPINGS = {
     "FL_SystemCheck": "FL System Check",
     "FL_ColorPicker": "FL Color Picker",
     "FL_GradGenerator": "FL Grad Generator",
-    "FL_MirrorAndAppendCaptions": "FL Mirror And Append Captions",
-    "FL_ImageCaptionLayout": "FL Image Caption Layout",
-    "FL_HFHubModelUploader": "FL HFHub Model Uploader",
-    "FL_ZipDirectory": "FL Zip Directory",
-    "FL_ZipSave": "FL_ZipSave",
     "FL_TimeLine": "FL Time Line",
-    "FL_SendToDiscordWebhook": "FL Kytra Discord Webhook",
-    "FL_HF_Character": "FL HF Character",
-    "FL_CaptionToCSV": "FL Caption To CSV",
     "FL_KsamplerPlus": "FL KSampler Plus",
     "FL_KsamplerPlusV2": "FL KSampler Plus V2",
     "FL_KsamplerBasic": "FL KSampler Basic",
@@ -456,13 +399,10 @@ NODE_DISPLAY_NAME_MAPPINGS = {
     "FL_FractalKSampler": "FL Fractal KSampler",
     "FL_UpscaleModel": "FL Upscale Model",
     "FL_SaveCSV": "FL Save CSV",
-    "FL_LoadCSV": "FL Load CSV",
     "FL_CSVExtractor": "FL CSV Extractor",
     "FL_KSamplerXYZPlot": "FL KSampler XYZ Plot",
     "FL_SamplerStrings": "FL Sampler String XYZ",
     "FL_SchedulerStrings": "FL Scheduler String XYZ",
-    "FL_ImageCaptionLayoutPDF": "FL Image Caption Layout PDF",
-    "FL_SaveImages": "FL Save Images",
     "FL_LoadImage": "FL Load Image",
     "FL_PDFLoader": "FL PDF Loader",
     "FL_PDFToImages": "FL PDF To Images",
@@ -471,13 +411,11 @@ NODE_DISPLAY_NAME_MAPPINGS = {
     "FL_PDFMerger": "FL PDF Merger",
     "FL_PDFTextExtractor": "FL PDF Text Extractor",
     "FL_PDFImageExtractor": "FL PDF Image Extractor",
-    "FL_BulkPDFLoader": "FL Bulk PDF Loader",
     "FL_TextToPDF": "FL Text To PDF",
     "FL_PDFEncryptor": "FL PDF Encryptor",
     "FL_SaveAndDisplayImage": "FL Save And Display Image",
     "FL_OllamaCaptioner": "FL Ollama Captioner by Cosmic",
     "FL_ImageAdjuster": "FL Image Adjuster",
-    "FL_CaptionSaver_V2": "FL Caption Saver V2",
     "FL_PathTypeChecker": "FL Path Type Checker",
     "FL_SaveWebPImage(SaveImage)": "FL Save WebP Image",
     "FL_MadLibGenerator": "FL MadLib Generator",
@@ -491,14 +429,11 @@ NODE_DISPLAY_NAME_MAPPINGS = {
     "FL_ImageAspectCropper": "FL Image Aspect Cropper",
     "FL_CoTracker": "FL CoTracker",
     "FL_CreateShapeImageOnPath": "FL Create Shape Image On Path",
-    "FL_HF_UploaderAbsolute": "FL HF Uploader Absolute",
     "FL_ImageListToImageBatch": "FL Image List To Image Batch",
     "FL_ImageBatchToImageList": "FL Image Batch To Image List",
     "FL_ImageBatchToGrid": "FL Image Batch To Grid",
     "FL_ApplyMask": "FL Apply Mask",
-    "FL_ProResVideo": "FL ProRes Video",
     "FL_Padding": "FL Padding",
-    "FL_GoogleDriveDownloader": "FL Google Drive Downloader",
     "FL_NodeLoader": "FL Node Loader",
     "FL_NodePackLoader": "FL Node Pack Loader",
     "FL_API_Base64_ImageLoader": "FL API Base64 Image Loader",
@@ -506,7 +441,6 @@ NODE_DISPLAY_NAME_MAPPINGS = {
     "FL_GoogleDriveImageDownloader": "FL Google Drive Image Downloader",
     "FL_AnimeLineExtractor": "FL Anime Line Extractor",
     "FL_ClipScanner": "FL Clip Scanner (Kytra)",
-    "FL_VideoCut": "FL Video Cut Detector",
     "FL_JS": "FL JavaScript",
     "FL_HFDatasetDownloader": "FL HF Dataset Downloader",
     "FL_BlackFrameReject": "FL Black Frame Reject",
@@ -522,13 +456,11 @@ NODE_DISPLAY_NAME_MAPPINGS = {
     "FL_Float": "FL Float",
     "FL_UnloadModel": "FL Unload Model",
     "FL_UnloadAllModels": "FL Unload All Models",
-    "FL_ModelInspector": "FL Model Inspector",
     "FL_VideoTrim": "FL Video Trim",
     "FL_VideoBatchSplitter": "FL Video Batch Splitter",
     "FL_VideoCrossfade": "FL Video Crossfade",
     "FL_VideoCadence": "FL Video Cadence",
     "FL_WanVaceToVideoMultiRef": "FL Wan Vace To Video Multi Reference",
-    "FL_VideoCadenceCompile": "FL Video Cadence Compile",
     "FL_FILM": "FL FILM Frame Interpolation",
     "FL_RIFE": "FL RIFE Frame Interpolation",
     "FL_ImageBatch": "FL Image Batch",
@@ -567,7 +499,6 @@ NODE_DISPLAY_NAME_MAPPINGS = {
     "FL_PathAnimator": "FL Path Animator",
     "FL_RandomShapeGenerator": "FL Random Shape Generator",
     "FL_KartelJobInput": "FL Kartel Job Input",
-    "FL_KartelJobOutput": "FL Kartel Job Output",
     "FL_ShowText": "FL Show Text",
 }
 
